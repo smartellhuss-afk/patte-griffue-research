@@ -1,0 +1,16 @@
+# Durcissement système macOS et protection matérielle — Découverte
+
+Facette : Réglages natifs et fonctions de sécurité intégrées à macOS et à la puce Apple Silicon (SIP, Gatekeeper, XProtect, Secure Enclave, démarrage sécurisé, Lockdown Mode, mises à jour automatiques, mot de passe firmware, pare-feu intégré, permissions TCC).
+
+Date de recherche : 2026-06-19
+
+| # | Titre | URL | Type | Fiabilité | Pourquoi | Date |
+|---|-------|-----|------|-----------|----------|------|
+| 1 | Apple Platform Security Guide (March 2026) | https://help.apple.com/pdf/security/en_US/apple-platform-security-guide.pdf | Documentation officielle (PDF) | A | Source primaire de référence : couvre Secure Enclave, Secure Boot, LocalPolicy/Startup Security, SIP, Gatekeeper côté architecture Apple Silicon. Édition mars 2026, à jour. | 2026-03 |
+| 2 | Boot process for a Mac with Apple silicon — Apple Support | https://support.apple.com/guide/security/boot-process-secac71d5623/web | Documentation officielle | A | Décrit en détail la chaîne de démarrage sécurisé Apple Silicon et le rôle du Secure Enclave Processor ; explique pourquoi le mot de passe firmware Intel est remplacé par la LocalPolicy. | 2026 |
+| 3 | About Lockdown Mode — Apple Support | https://support.apple.com/en-us/105120 | Documentation officielle | A | Référence primaire sur le Lockdown Mode (activation, fonctionnement, populations ciblées, restrictions appliquées) sur macOS Ventura et ultérieur. | 2026 |
+| 4 | Hardening Guide — macOS 26 Tahoe 1.0 (ERNW) | https://github.com/ernw/hardening/blob/master/operating_system/osx/26/Hardening_Guide-macOS_26_Tahoe_1.0.md | Guide expert / firme sécurité | A | Baseline de durcissement détaillé pour la version macOS actuelle, rédigé par un cabinet de sécurité reconnu (ERNW) : SIP, Gatekeeper, pare-feu, firmware, mises à jour. Origine indépendante d'Apple. | 2025-2026 |
+| 5 | macOS Security and Privacy Guide (drduh) | https://github.com/drduh/macOS-Security-and-Privacy-Guide | Guide communautaire expert | B | Référence communautaire très complète et largement citée : couvre firmware password, FileVault, pare-feu, SIP, TCC ; complète bien les sources institutionnelles avec un angle pratique. | 2025-2026 |
+| 6 | Securing macOS: A Closer Look At Built-In macOS Application Security (Picus) | https://www.picussecurity.com/resource/blog/securing-macos-a-closer-look-at-built-in-macos-application-security | Analyse éditeur sécurité | B | Vue d'ensemble structurée de Gatekeeper, XProtect, notarisation, quarantaine et TCC par un éditeur de sécurité ; bonne synthèse secondaire des défenses applicatives intégrées. | 2025 |
+| 7 | Explainer: Permissions, privacy and TCC — The Eclectic Light Company | https://eclecticlight.co/2025/11/08/explainer-permissions-privacy-and-tcc/ | Blog expert reconnu | B | Article de référence (Howard Oakley) expliquant le fonctionnement réel de TCC et la gestion des permissions applicatives ; source experte indépendante et récente. | 2025-11 |
+| 8 | About background updates in macOS — Apple Support | https://support.apple.com/en-us/101591 | Documentation officielle | A | Source primaire sur les mises à jour automatiques en arrière-plan et les Rapid Security Responses, paramètre recommandé pour le durcissement. | 2026 |

@@ -1,0 +1,18 @@
+# Sorties de runs — peuvent contenir des recherches perso/clients.
+# (L'exemple figé dans EXEMPLE/ reste versionné, lui.)
+/Recherches/
+sources_connues.md
+
+# Ta config « live » (ta vraie question de recherche).
+# Seul le gabarit config.example.json est versionné.
+/config.json
+
+# Brouillons promo non destinés au dépôt public.
+/_promo/
+
+# Système & éditeurs
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+node_modules/

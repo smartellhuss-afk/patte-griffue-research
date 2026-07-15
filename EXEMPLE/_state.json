@@ -1,0 +1,282 @@
+{
+  "version": "2.0",
+  "question": "Par quels moyens sécuriser son MacBook ? Quelles sont les bonnes pratiques et astuces de pro en 2026 pour protéger sa machine et ses données ?",
+  "profil": "standard",
+  "phasesDone": {
+    "cadrage": true,
+    "decouverte": true,
+    "extraction": true,
+    "registre": true,
+    "verification": true,
+    "relance": true,
+    "synthese": true
+  },
+  "facettes": [
+    {
+      "name": "Durcissement système macOS et protection matérielle",
+      "angle": "Réglages natifs et fonctions de sécurité intégrées à macOS et à la puce Apple Silicon : SIP (System Integrity Protection), Gatekeeper, XProtect, Secure Enclave, démarrage sécurisé, Lockdown Mode, gestion des mises à jour automatiques, mot de passe firmware, pare-feu intégré, permissions des applications (TCC).",
+      "queries": [
+        "macOS Sequoia 2026 security hardening guide SIP Gatekeeper Lockdown Mode",
+        "Apple Silicon Secure Enclave secure boot firmware password MacBook 2026",
+        "macOS built-in firewall XProtect TCC app permissions best practices"
+      ]
+    },
+    {
+      "name": "Chiffrement, sauvegardes et confidentialité des données",
+      "angle": "Protection des données au repos et leur résilience : FileVault, chiffrement du disque, sauvegardes Time Machine et 3-2-1, sauvegardes chiffrées hors site, Protection avancée des données iCloud (chiffrement de bout en bout), gestion des données sensibles et effacement sécurisé.",
+      "queries": [
+        "FileVault encryption MacBook best practices 2026 recovery key",
+        "Time Machine encrypted backup 3-2-1 strategy Mac data protection",
+        "iCloud Advanced Data Protection end-to-end encryption Mac setup"
+      ]
+    },
+    {
+      "name": "Hygiène des comptes, identité et authentification",
+      "angle": "Sécurité de l'identité et des accès : mots de passe forts et gestionnaire de mots de passe (app Passwords / Keychain), passkeys, authentification à deux facteurs de l'Apple ID, compte administrateur vs standard, Touch ID, clés de sécurité matérielles, protection contre le phishing.",
+      "queries": [
+        "Apple ID two-factor authentication security keys passkeys 2026",
+        "Mac password manager passkeys Keychain best practices",
+        "macOS standard vs admin account least privilege security"
+      ]
+    },
+    {
+      "name": "Défense réseau et anti-malware avancée",
+      "angle": "Astuces de pro côté réseau et menaces logicielles : VPN, DNS chiffré, sécurité Wi-Fi public, détection de malware macOS récent (stealers, adware), outils tiers (LuLu, Little Snitch, KnockKnock, Malwarebytes), navigation sécurisée, blocage des trackers, mises à jour des apps tierces.",
+      "queries": [
+        "macOS malware 2026 infostealer Atomic detection protection tools",
+        "Little Snitch LuLu firewall Mac advanced network security",
+        "encrypted DNS VPN public WiFi security Mac best practices 2026"
+      ]
+    },
+    {
+      "name": "Sécurité physique, perte/vol et usage en mobilité",
+      "angle": "Protection face au vol, à la perte et à l'accès physique : Localiser / Find My, verrouillage d'activation, Protection des appareils volés, verrouillage d'écran et délais, antivol physique (câble Kensington), mode mobilité/voyage, confidentialité en lieu public (écran, ports USB, BlockBlock physique).",
+      "queries": [
+        "Find My Mac activation lock stolen device protection 2026",
+        "MacBook theft protection physical security travel best practices",
+        "Mac screen lock USB port security public spaces privacy"
+      ]
+    }
+  ],
+  "retenues": [
+    {
+      "url": "https://help.apple.com/pdf/security/en_US/apple-platform-security-guide.pdf",
+      "title": "Apple Platform Security Guide (March 2026)",
+      "type": "Documentation officielle (PDF)",
+      "reliability": "A",
+      "why": "Source primaire de référence couvrant Secure Enclave, Secure Boot, LocalPolicy/Startup Security, SIP et Gatekeeper côté architecture Apple Silicon ; édition mars 2026.",
+      "facet": "Durcissement système macOS et protection matérielle",
+      "sourceId": "S01",
+      "slug": "apple-platform-security-guide-march-2026"
+    },
+    {
+      "url": "https://support.apple.com/guide/security/boot-process-secac71d5623/web",
+      "title": "Boot process for a Mac with Apple silicon — Apple Support",
+      "type": "Documentation officielle",
+      "reliability": "A",
+      "why": "Décrit la chaîne de démarrage sécurisé Apple Silicon et le rôle du Secure Enclave Processor ; explique le remplacement du mot de passe firmware Intel par la LocalPolicy.",
+      "facet": "Durcissement système macOS et protection matérielle",
+      "sourceId": "S02",
+      "slug": "boot-process-for-a-mac-with-apple-silico"
+    },
+    {
+      "url": "https://support.apple.com/en-us/105120",
+      "title": "About Lockdown Mode — Apple Support",
+      "type": "Documentation officielle",
+      "reliability": "A",
+      "why": "Référence primaire sur le Lockdown Mode : activation, fonctionnement, populations ciblées et restrictions appliquées sur macOS Ventura et ultérieur.",
+      "facet": "Durcissement système macOS et protection matérielle",
+      "sourceId": "S03",
+      "slug": "about-lockdown-mode-apple-support"
+    },
+    {
+      "url": "https://github.com/ernw/hardening/blob/master/operating_system/osx/26/Hardening_Guide-macOS_26_Tahoe_1.0.md",
+      "title": "Hardening Guide — macOS 26 Tahoe 1.0 (ERNW)",
+      "type": "Guide expert / firme sécurité",
+      "reliability": "A",
+      "why": "Baseline de durcissement détaillé pour la version macOS actuelle, par un cabinet de sécurité reconnu : SIP, Gatekeeper, pare-feu, firmware, mises à jour. Origine indépendante d'Apple.",
+      "facet": "Durcissement système macOS et protection matérielle",
+      "sourceId": "S04",
+      "slug": "hardening-guide-macos-26-tahoe-1-0-ernw"
+    },
+    {
+      "url": "https://support.apple.com/guide/security/volume-encryption-with-filevault-sec4c6dc1b6e/web",
+      "title": "Volume encryption with FileVault in macOS — Apple Support",
+      "type": "Doc constructeur (Platform Security Guide)",
+      "reliability": "A",
+      "why": "Source primaire Apple : implémentation FileVault (AES-XTS), Data Protection Class C, rôle de la Secure Enclave et suppression de la clé de volume sur Apple silicon. Référence faisant autorité pour le chiffrement au repos et l'effacement par destruction de clé.",
+      "facet": "Chiffrement, sauvegardes et confidentialité des données",
+      "sourceId": "S05",
+      "slug": "volume-encryption-with-filevault-in-maco"
+    },
+    {
+      "url": "https://support.apple.com/en-us/108756",
+      "title": "How to turn on Advanced Data Protection for iCloud — Apple Support",
+      "type": "Doc constructeur (support officiel)",
+      "reliability": "A",
+      "why": "Procédure officielle d'activation de la Protection avancée des données (chiffrement de bout en bout iCloud), prérequis (macOS 13.1+, contact ou clé de récupération), catégories couvertes vs non couvertes.",
+      "facet": "Chiffrement, sauvegardes et confidentialité des données",
+      "sourceId": "S06",
+      "slug": "how-to-turn-on-advanced-data-protection-"
+    },
+    {
+      "url": "https://support.apple.com/en-us/102637",
+      "title": "About Security Keys for Apple Account",
+      "type": "Support officiel Apple",
+      "reliability": "A",
+      "why": "Source primaire sur les clés de sécurité matérielles (FIDO) pour l'Apple ID : prérequis, configuration, limites. Couvre l'angle clés matérielles + 2FA.",
+      "facet": "Hygiène des comptes, identité et authentification",
+      "sourceId": "S07",
+      "slug": "about-security-keys-for-apple-account"
+    },
+    {
+      "url": "https://support.apple.com/en-us/102195",
+      "title": "About the security of passkeys",
+      "type": "Support officiel Apple",
+      "reliability": "A",
+      "why": "Source primaire expliquant les passkeys (paires de clés, WebAuthn/FIDO2), leur résistance au phishing et la synchro iCloud Keychain.",
+      "facet": "Hygiène des comptes, identité et authentification",
+      "sourceId": "S08",
+      "slug": "about-the-security-of-passkeys"
+    },
+    {
+      "url": "https://support.apple.com/en-us/102660",
+      "title": "Two-factor authentication for Apple Account",
+      "type": "Support officiel Apple",
+      "reliability": "A",
+      "why": "Source primaire sur la 2FA de l'Apple ID : appareils de confiance, codes, numéro de confiance. Cœur de l'authentification du compte Apple.",
+      "facet": "Hygiène des comptes, identité et authentification",
+      "sourceId": "S09",
+      "slug": "two-factor-authentication-for-apple-acco"
+    },
+    {
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/02/02/infostealers-without-borders-macos-python-stealers-and-platform-abuse/",
+      "title": "Infostealers without borders: macOS, Python stealers, and platform abuse (Microsoft Security Blog)",
+      "type": "Recherche éditeur sécurité",
+      "reliability": "A",
+      "why": "Analyse primaire Microsoft Defender sur les infostealers macOS récents (AMOS/Atomic, MacSync, DigitStealer), techniques fileless et ClickFix ; datée 2026.",
+      "facet": "Défense réseau et anti-malware avancée",
+      "sourceId": "S10",
+      "slug": "infostealers-without-borders-macos-pytho"
+    },
+    {
+      "url": "https://www.sophos.com/en-us/blog/why-amos-matters-the-macos-malware-stealing-data-at-scale",
+      "title": "Why AMOS matters: The macOS malware stealing data at scale (Sophos)",
+      "type": "Recherche éditeur sécurité",
+      "reliability": "A",
+      "why": "Éditeur AV majeur avec données télémétriques (AMOS ~40% des updates de protection macOS 2025) ; origine distincte de Microsoft, croise les constats.",
+      "facet": "Défense réseau et anti-malware avancée",
+      "sourceId": "S11",
+      "slug": "why-amos-matters-the-macos-malware-steal"
+    },
+    {
+      "url": "https://objective-see.org/tools.html",
+      "title": "Objective-See: Tools (LuLu, KnockKnock, BlockBlock)",
+      "type": "Site éditeur / outil primaire",
+      "reliability": "A",
+      "why": "Source primaire des outils tiers gratuits cités (LuLu, KnockKnock, BlockBlock) ; Patrick Wardle, référence reconnue en sécurité Mac.",
+      "facet": "Défense réseau et anti-malware avancée",
+      "sourceId": "S12",
+      "slug": "objective-see-tools-lulu-knockknock-bloc"
+    },
+    {
+      "url": "https://quad9dns.github.io/documentation/Setup_Guides/MacOS/Big_Sur_and_later_(Encrypted)/",
+      "title": "Big Sur and later (Encrypted) — Quad9 Documentation",
+      "type": "Documentation officielle fournisseur",
+      "reliability": "A",
+      "why": "Guide primaire pour activer le DNS chiffré (DoH/DoT) natif macOS via profil ; fournisseur DNS sans logs, instructions concrètes.",
+      "facet": "Défense réseau et anti-malware avancée",
+      "sourceId": "S13",
+      "slug": "big-sur-and-later-encrypted-quad9-docume"
+    },
+    {
+      "url": "https://support.apple.com/en-us/102541",
+      "title": "Activation Lock for Mac — Apple Support",
+      "type": "Documentation officielle (primaire)",
+      "reliability": "A",
+      "why": "Source primaire Apple sur le verrouillage d'activation Mac : activation auto via Find My, exigence du mot de passe Apple Account, prérequis puce Apple silicon / T2.",
+      "facet": "Sécurité physique, perte/vol et usage en mobilité",
+      "sourceId": "S14",
+      "slug": "activation-lock-for-mac-apple-support"
+    },
+    {
+      "url": "https://support.apple.com/guide/mac-help/require-a-password-after-waking-your-mac-mchlp2270/mac",
+      "title": "Require a password after waking your Mac — Apple Support",
+      "type": "Documentation officielle (primaire)",
+      "reliability": "A",
+      "why": "Procédure officielle pour le verrouillage d'écran et le réglage du délai avant exigence du mot de passe (réveil / économiseur / écran éteint).",
+      "facet": "Sécurité physique, perte/vol et usage en mobilité",
+      "sourceId": "S15",
+      "slug": "require-a-password-after-waking-your-mac"
+    },
+    {
+      "url": "https://support.apple.com/en-lamr/guide/security/sec2437264f0/web",
+      "title": "Lockdown Mode security for Apple devices — Apple Platform Security",
+      "type": "Documentation officielle/experte (primaire)",
+      "reliability": "A",
+      "why": "Référence Apple Platform Security : mode protection extrême, réduction surface d'attaque, restriction des accessoires filaires quand le Mac est verrouillé ; profil voyage à haut risque.",
+      "facet": "Sécurité physique, perte/vol et usage en mobilité",
+      "sourceId": "S16",
+      "slug": "lockdown-mode-security-for-apple-devices"
+    },
+    {
+      "url": "https://www.jamf.com/blog/filevault-disk-encryption-on-mac/",
+      "title": "What is FileVault Disk Encryption & How Does It Work on Mac? — Jamf",
+      "type": "Blog éditeur MDM expert",
+      "reliability": "B",
+      "why": "Acteur de référence de la gestion Apple en entreprise : fonctionnement de FileVault, gestion et stockage de la clé de récupération (iCloud vs clé autonome), usage en recoveryOS. Angle pro/expert complémentaire à Apple.",
+      "facet": "Chiffrement, sauvegardes et confidentialité des données",
+      "sourceId": "S17",
+      "slug": "what-is-filevault-disk-encryption-how-do"
+    },
+    {
+      "url": "https://eshop.macsales.com/blog/98395-time-machine-is-just-the-start-how-to-build-a-bulletproof-3-2-1-mac-backup-plan/",
+      "title": "Time Machine is Just the Start: How to Build a Bulletproof 3-2-1 Mac Backup Plan — OWC (MacSales)",
+      "type": "Blog spécialiste stockage Mac",
+      "reliability": "B",
+      "why": "Angle sauvegardes : Time Machine comme première copie, option « Encrypt Backup », stratégie 3-2-1 complète (copies locales + hors site), alternance de disques. Origine fabricant de stockage Mac.",
+      "facet": "Chiffrement, sauvegardes et confidentialité des données",
+      "sourceId": "S18",
+      "slug": "time-machine-is-just-the-start-how-to-bu"
+    },
+    {
+      "url": "https://netwrix.com/en/resources/blog/nist-password-guidelines/",
+      "title": "NIST password guidelines: SP 800-63B Rev. 4 explained",
+      "type": "Analyse experte basée sur standard institutionnel",
+      "reliability": "B",
+      "why": "Vulgarise NIST SP 800-63B Rev. 4 : longueur > complexité, fin des changements forcés, dépréciation SMS, MFA résistante au phishing. Cadre indépendant d'Apple pour les mots de passe.",
+      "facet": "Hygiène des comptes, identité et authentification",
+      "sourceId": "S19",
+      "slug": "nist-password-guidelines-sp-800-63b-rev-"
+    },
+    {
+      "url": "https://www.intego.com/mac-security-blog/do-this-now-to-protect-your-mac-in-case-it-gets-stolen-device-protection/",
+      "title": "Do this now to protect your Mac in case it gets stolen — Intego",
+      "type": "Blog éditeur sécurité (secondaire sérieuse)",
+      "reliability": "B",
+      "why": "Éditeur Mac sécurité reconnu : guide pratique pré-vol (Find My, Activation Lock, FileVault, dissuasion de revente). Synthèse opérationnelle complétant Apple.",
+      "facet": "Sécurité physique, perte/vol et usage en mobilité",
+      "sourceId": "S20",
+      "slug": "do-this-now-to-protect-your-mac-in-case-"
+    }
+  ],
+  "metrics": {
+    "total": 342,
+    "nbConfirmes": 141,
+    "nbCorrobores": 155,
+    "nbContredits": 5,
+    "nbOrphelins": 35,
+    "nbImprecis": 6,
+    "tauxOrphelins": 0.1023391812865497,
+    "couvertureFacette": {
+      "Durcissement système macOS et protection matérielle": 4,
+      "Chiffrement, sauvegardes et confidentialité des données": 4,
+      "Hygiène des comptes, identité et authentification": 4,
+      "Défense réseau et anti-malware avancée": 4,
+      "Sécurité physique, perte/vol et usage en mobilité": 4
+    },
+    "facettesFaibles": [],
+    "nbOrigines": 20
+  },
+  "besoinRelance": true
+}

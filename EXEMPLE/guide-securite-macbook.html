@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sécuriser son MacBook — Guide de démarrage</title>
+<style>
+  :root{
+    --accent:#0071e3;          /* couleur principale — change cette valeur pour rebrander */
+    --accent-soft:#e7f1ff;
+    --done:#1c9b4b;
+    --done-soft:#e8f7ee;
+    --bg:#f5f5f7;
+    --card:#ffffff;
+    --ink:#1d1d1f;
+    --muted:#6e6e73;
+    --line:#e6e6ea;
+    --warn-ink:#9a5b00;
+    --warn-bg:#fff6e8;
+    --warn-line:#f4d9a8;
+    --tip-bg:#f1f6ff;
+    --radius:18px;
+    --shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 30px rgba(0,0,0,.05);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  svg.ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:64px 20px 40px;text-align:center;background:
+        radial-gradient(120% 90% at 50% -10%, #ffffff 0%, var(--bg) 60%);}
+  .hero-inner{max-width:760px;margin:0 auto}
+  .eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;
+           letter-spacing:.02em;color:var(--accent);background:var(--accent-soft);
+           padding:6px 14px;border-radius:999px;margin:0 0 18px}
+  h1{font-size:clamp(34px,6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;font-weight:700}
+  .lead{font-size:clamp(16px,2.4vw,19px);color:var(--muted);margin:0 auto;max-width:620px}
+  .badges{list-style:none;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:0;margin:26px 0 0}
+  .badges li{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:550;
+             background:var(--card);border:1px solid var(--line);padding:9px 15px;border-radius:999px;color:#333}
+  .badges svg{color:var(--accent)}
+
+  /* ---------- Progress (sticky) ---------- */
+  .progress{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.82);
+            backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
+  .progress-in{max-width:780px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px}
+  .bar{flex:1;height:9px;border-radius:999px;background:#e9e9ee;overflow:hidden}
+  .bar > i{display:block;height:100%;width:0;border-radius:999px;
+           background:linear-gradient(90deg,var(--accent),#37a0ff);transition:width .45s cubic-bezier(.2,.7,.2,1)}
+  .pcount{font-size:14px;font-weight:650;white-space:nowrap;min-width:118px}
+  .pcount b{color:var(--accent)}
+  .acts{display:flex;gap:6px}
+  .acts button{font:inherit;font-size:13px;font-weight:550;color:var(--muted);background:transparent;
+                border:1px solid var(--line);border-radius:9px;padding:7px 11px;cursor:pointer;display:flex;align-items:center;gap:6px}
+  .acts button:hover{color:var(--ink);border-color:#cfcfd6;background:#fafafb}
+
+  /* ---------- Layout ---------- */
+  main{max-width:780px;margin:0 auto;padding:30px 20px 10px}
+  .howto{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+         padding:20px 22px;box-shadow:var(--shadow);margin-bottom:14px}
+  .howto h2{margin:0 0 6px;font-size:17px}
+  .howto p{margin:6px 0 0;color:var(--muted);font-size:15px}
+  .hint{display:flex;gap:10px;align-items:flex-start;margin-top:14px;background:var(--tip-bg);
+        border:1px solid #dceaff;border-radius:12px;padding:11px 14px;font-size:14.5px;color:#264a73}
+  .hint svg{color:var(--accent);margin-top:2px}
+
+  .celebrate{display:none;align-items:center;gap:12px;background:var(--done-soft);border:1px solid #bfe6cc;
+             color:#0f6b34;border-radius:var(--radius);padding:16px 20px;margin:14px 0;font-weight:600}
+  .celebrate.show{display:flex}
+  .celebrate svg{color:var(--done);width:22px;height:22px}
+
+  .sec{margin:28px 0 0}
+  .sec-head{display:flex;align-items:center;gap:13px;margin:0 2px 12px}
+  .sec-ic{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+          background:var(--accent-soft);color:var(--accent);font-size:21px;flex:none}
+  .sec-head h2{margin:0;font-size:20px;letter-spacing:-.01em}
+  .sec-head p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+
+  .steps{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);
+         border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .step{display:flex;gap:15px;padding:18px 20px;border-top:1px solid var(--line);position:relative;transition:background .2s}
+  .step:first-child{border-top:none}
+  .step:hover{background:#fbfbfc}
+
+  .chk{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+  .box{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid #c9c9d0;background:#fff;
+       margin-top:2px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+       color:#fff;transition:all .18s}
+  .box svg{width:15px;height:15px;stroke-width:2.6;opacity:0;transform:scale(.5);transition:all .18s}
+  .chk:checked + .box{background:var(--done);border-color:var(--done)}
+  .chk:checked + .box svg{opacity:1;transform:scale(1)}
+  .chk:focus-visible + .box{outline:3px solid var(--accent-soft);outline-offset:2px;border-color:var(--accent)}
+
+  .body{flex:1;min-width:0}
+  .step-title{margin:0;font-size:16.5px;font-weight:650;display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+  .tag{font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;
+       padding:3px 8px;border-radius:6px;color:#555;background:#f0f0f3}
+  .tag.k{background:var(--accent-soft);color:#0a5fc0}
+  .where{display:flex;gap:8px;align-items:flex-start;margin:9px 0 0;font-size:14px;color:#3a3a3c}
+  .where svg{color:var(--accent);margin-top:3px}
+  .where span{background:#f4f4f6;border:1px solid #eaeaee;border-radius:8px;padding:3px 9px}
+  .why{margin:9px 0 0;font-size:14.5px;color:#444}
+  .why b{color:var(--ink)}
+  .tip{display:flex;gap:9px;align-items:flex-start;margin:10px 0 0;font-size:13.5px;color:#5a5a5f}
+  .tip svg{color:#b08900;margin-top:2px}
+
+  .step.done .body{opacity:.5}
+  .step.done .step-title{text-decoration:line-through;text-decoration-color:#c7c7cc}
+
+  /* critical step */
+  .step.critical{background:var(--warn-bg)}
+  .step.critical:hover{background:#fdf1dd}
+  .step.critical .where, .step.critical .why{color:#6a4a12}
+  .crit-flag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;
+             text-transform:uppercase;letter-spacing:.04em;color:#fff;background:#e08600;padding:3px 9px;border-radius:6px}
+
+  /* optional */
+  .optional .sec-ic{background:#efeff2;color:#6e6e73}
+  .optional .step-title .tag{background:#efeff2;color:#6e6e73}
+
+  /* reflexes recap */
+  .reflex{background:linear-gradient(180deg,#0b1220,#15233b);color:#eef2f8;border-radius:var(--radius);
+          padding:26px 26px;margin:34px 0 0}
+  .reflex h2{margin:0 0 4px;font-size:20px}
+  .reflex p{margin:0 0 16px;color:#a9b6c9;font-size:14px}
+  .reflex ol{margin:0;padding-left:0;list-style:none;counter-reset:r}
+  .reflex li{counter-increment:r;display:flex;gap:13px;align-items:flex-start;padding:10px 0;border-top:1px solid rgba(255,255,255,.08);font-size:15px}
+  .reflex li:first-child{border-top:none}
+  .reflex li::before{content:counter(r);flex:none;width:26px;height:26px;border-radius:50%;
+                     background:rgba(255,255,255,.12);color:#fff;font-size:13px;font-weight:700;
+                     display:flex;align-items:center;justify-content:center;margin-top:1px}
+
+  footer{max-width:780px;margin:30px auto 0;padding:24px 20px 60px;color:var(--muted);font-size:13px;text-align:center}
+  footer p{margin:6px 0}
+  footer .src{font-size:12px;color:#9a9aa0;line-height:1.7}
+
+  @media (max-width:540px){
+    .hero{padding:46px 18px 30px}
+    .progress-in{flex-wrap:wrap;gap:10px}
+    .pcount{order:-1;min-width:auto}
+    .bar{order:1;flex-basis:100%}
+    .acts{margin-left:auto}
+  }
+  @media print{
+    .progress,.acts,.howto .hint{position:static}
+    .acts{display:none}
+    body{background:#fff}
+    .step:hover,.step{background:#fff!important}
+    .steps,.howto,.reflex{box-shadow:none;border:1px solid #ddd}
+    .reflex{background:#fff;color:#000}
+    .reflex li::before{background:#eee;color:#000}
+    .step.done .body{opacity:1}
+    .box{border-color:#333}
+  }
+</style>
+</head>
+<body>
+
+<!-- icônes -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V5z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="3.3"/><path d="M10.3 12.7L19 4M16 4l3 3M14.5 5.5l2.5 2.5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.6 3.4-5.6 7-5.6s7 2 7 5.6"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.8 2.7 2.8 15 0 18M12 3c-2.8 2.7-2.8 15 0 18"/></symbol>
+  <symbol id="i-buoy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.4"/><path d="M5.5 5.5l3.9 3.9M14.6 14.6l3.9 3.9M18.5 5.5l-3.9 3.9M9.4 14.6l-3.9 3.9"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5l8.5 15H3.5z"/><path d="M12 9.5v4.5"/><circle cx="12" cy="16.6" r=".4"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9.2 17.5h5.6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 1 3.8 10.7c-.6.5-.9 1.2-.9 1.9H9.1c0-.7-.3-1.4-.9-1.9A6 6 0 0 1 12 3z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.4 7-11.8A7 7 0 1 0 5 9.2C5 14.6 12 21 12 21z"/><circle cx="12" cy="9" r="2.4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10" rx="2.2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11A8 8 0 1 0 18 16"/><path d="M20 5v6h-6"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 17h10v4H7z"/></symbol>
+</svg>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow"><svg class="ic"><use href="#i-shield"/></svg> Guide de démarrage · ≈ 25 min · 100 % gratuit</p>
+    <h1>Sécuriser son MacBook</h1>
+    <p class="lead">Les premiers réglages à faire dès l'achat de votre Mac pour protéger l'appareil <em>et</em> vos données. Des étapes simples, expliquées sans jargon — uniquement avec les outils déjà intégrés à macOS.</p>
+    <ul class="badges">
+      <li><svg class="ic"><use href="#i-check"/></svg> Aucun logiciel à acheter</li>
+      <li><svg class="ic"><use href="#i-check"/></svg> Tout est dans les Réglages</li>
+      <li><svg class="ic"><use href="#i-check"/></svg> Progression enregistrée</li>
+    </ul>
+  </div>
+</header>
+
+<div class="progress">
+  <div class="progress-in">
+    <span class="pcount"><b id="pdone">0</b> / <span id="ptot">0</span> essentielles</span>
+    <span class="bar"><i id="pbar"></i></span>
+    <span class="acts">
+      <button id="btnReset" title="Tout décocher"><svg class="ic"><use href="#i-refresh"/></svg> Réinitialiser</button>
+      <button id="btnPrint" title="Imprimer / PDF"><svg class="ic"><use href="#i-print"/></svg> Imprimer</button>
+    </span>
+  </div>
+</div>
+
+<main>
+  <div class="howto">
+    <h2>Comment utiliser ce guide</h2>
+    <p>Faites les étapes dans l'ordre et <strong>cochez-les au fur et à mesure</strong> — votre avancement est gardé en mémoire sur cet appareil (même si vous fermez la page). Commencez par les <strong>14 étapes essentielles</strong> ; la partie « Pour aller plus loin » est optionnelle.</p>
+    <div class="hint">
+      <svg class="ic"><use href="#i-bulb"/></svg>
+      <div>Un nom de réglage est un peu différent sur votre Mac ? Tapez-le dans la <strong>barre de recherche en haut à gauche des Réglages Système</strong> : elle vous emmène directement au bon endroit. (Les intitulés peuvent varier légèrement selon la version de macOS.)</div>
+    </div>
+  </div>
+
+  <div class="celebrate" id="celebrate">
+    <svg class="ic"><use href="#i-check"/></svg>
+    <span>Bravo, l'essentiel de la sécurité est en place ! Votre Mac et vos données sont bien protégés. 🎉</span>
+  </div>
+
+  <!-- ============ A ============ -->
+  <section class="sec">
+    <div class="sec-head">
+      <div class="sec-ic"><svg class="ic"><use href="#i-shield"/></svg></div>
+      <div><h2>1 · Vos données dans un coffre-fort</h2><p>Rendre vos fichiers illisibles pour quiconque n'a pas votre mot de passe.</p></div>
+    </div>
+    <ul class="steps">
+      <li class="step">
+        <input type="checkbox" class="chk" data-essential id="e1"><label class="box" for="e1"><svg class="ic"><use href="#i-check"/></svg></label>
+        <div class="body">
+          <h3 class="step-title">Activer le chiffrement du disque (FileVault) <span class="tag k">Le n°1</span></h3>
+          <p class="where"><svg class="ic"><use href="#i-pin"/></svg><span>Réglages Système › Confidentialité et sécurité › FileVault › Activer</span></p>
+          <p class="why"><b>Pourquoi ?</b> Sans lui, une personne qui vole votre Mac peut lire tous vos fichiers en branchant le disque ailleurs. Avec lui, tout est verrouillé et illisible sans votre mot de passe.</p>
+          <p class="tip"><svg class="ic"><use href="#i-bulb"/></svg> Activez-le tout de suite, avant d'y mettre vos documents importants.</p>
+        </div>
+      </li>
+      <li class="step">
+        <input type="checkbox" class="chk" data-essential id="e2"><label class="box" for="e2"><svg class="ic"><use href="#i-check"/></svg></label>
+        <div class="body">
+          <h3 class="step-title">Mettre votre clé de récupération en lieu sûr</h3>
+          <p class="where"><svg class="ic"><use href="#i-pin"/></svg><span>proposé pendant l'activation de FileVault</span></p>
+          <p class="why"><b>Pourquoi ?</b> C'est le double de vos clés. Si un jour vous oubliez votre mot de passe <em>et</em> que vous n'avez plus cette clé, vos données sont définitivement perdues.</p>
+          <p class="tip"><svg class="ic"><use href="#i-bulb"/></svg> « Stocker dans iCloud » est le plus simple. Sinon, recopiez la clé et rangez-la ailleurs qu'à côté du Mac.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ============ B ============ -->
+  <section class="sec">
+    <div class="sec-head">
+      <div class="sec-ic"><svg class="ic"><use href="#i-lock"/></svg></div>
+      <div><h2>2 · L'accès à votre Mac</h2><p>Empêcher quelqu'un d'utiliser votre Mac quand vous n'êtes pas là.</p></div>
+    </div>
+    <ul class="steps">
+      <li class="step">
+        <input type="checkbox" class="chk" data-essential id="e3"><label class="box" for="e3"><svg class="ic"><use href="#i-check"/></svg></label>
+        <div class="body">
+          <h3 class="step-title">Choisir un mot de passe long (une phrase)</h3>
+          <p class="where"><svg class="ic"><use href="#i-pin"/></svg><span>Réglages Système › Touch ID et mot de passe › Modifier le mot de passe</span></p>
+          <p class="why"><b>Pourquoi ?</b> Un mot de passe <em>long</em> est bien plus dur à deviner qu'un mot court compliqué — et une phrase de 4-5 mots est plus facile à retenir.</p>
+          <p class="tip"><svg class="ic"><use href="#i-bulb"/></svg> N'utilisez pas un mot de passe que vous avez déjà mis ailleurs.</p>
+        </div>
+      </li>
+      <li class="step">
+        <input type="checkbox" class="chk" data-essential id="e4"><label class="box" for="e4"><svg class="ic"><use href="#i-check"/></svg></label>
+        <div class="body">
+          <h3 class="step-title">Activer Touch ID (le capteur d'empreinte)</h3>
+          <p class="where"><svg class="ic"><use href="#i-pin"/></svg><span>Réglages Système › Touch ID et mot de passe › Ajouter une empreinte</span></p>
+          <p class="why"><b>Pourquoi ?</b> Pratique et sûr : votre empreinte reste dans une puce isolée du Mac, jamais envoyée sur Internet.</p>
+        </div>
+      </li>
+      <li class="step">
+        <input type="checkbox" class="chk" data-essential id="e5"><label class="box" for="e5"><svg class="ic"><use href="#i-check"/></svg></label>
+        <div class="body">
+          <h3 class="step-title">Verrouiller l'écran automatiquement</h3>
+          <p class="where"><svg class="ic"><use href="#i-pin"/></svg><span>Réglages Système › Écran verrouillé › exiger le mot de passe « immédiatement »</span></p>
+          <p class="why"><b>Pourquoi ?</b> Si vous vous éloignez, personne ne peut utiliser votre Mac resté ouvert. Réglez aussi le verrouillage après quelques minutes d'inactivité.</p>
+          <p class="tip"><svg class="ic"><use href="#i-bulb"/></svg> Pour verrouiller en partant : touches <strong>Ctrl + Cmd + Q</strong>.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ============ C ============ -->
+  <section class="sec">
+    <div class="sec-head">
+      <div class="sec-ic"><svg class="ic"><use href="#i-user"/></svg></div>
+      <div><h2>3 · Votre identité numérique</h2><p>Protéger votre compte Apple et tous vos mots de passe.</p></div>
+    </div>
+    <ul class="steps">
+      <li class="step">
+        <input type="checkbox" class="chk" data-essential id="e6"><label class="box" for="e6"><svg class="ic"><use href="#i-check"/></svg></label>
+        <div class="body">
+          <h3 class="step-title">Activer la double authentification du compte Apple</h3>
+          <p class="where"><svg class="ic"><use href="#i-pin"/></svg><span>Réglages Système › [votre nom, tout en haut] › Connexion et sécurité › Authentification à deux facteurs</span></p>
+          <p class="why"><b>Pourquoi ?</b> Même si quelqu'un découvre votre mot de passe, il ne peut pas entrer sans le code affiché sur vos appareils de confiance.</p>
+        </div>
+      </li>
+      <li class="step">
+        <input type="checkbox" class="chk" data-essential id="e7"><label class="box" for="e7"><svg class="ic"><use href="#i-check"/></svg></label>
+        <div class="body">
+          <h3 class="step-title">Utiliser l'app « Mots de passe » intégrée</h3>
+          <p class="where"><svg class="ic"><use href="#i-pin"/></svg><span>ouvrez l'app « Mots de passe » (déjà installée sur votre Mac)</span></p>
+          <p class="why"><b>Pourquoi ?</b> Elle crée et retient un mot de passe <em>différent</em> pour chaque site, gratuitement. Réutiliser le même partout est le risque n°1 : un seul site piraté et tous vos comptes tombent.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ============ D ============ -->
+  <section class="sec">
+    <div class="sec-head">
+      <div class="sec-ic"><svg class="ic"><use href="#i-globe"/></svg></div>
+      <div><h2>4 · Les pièges du quotidien</h2><p>Les bons réflexes face aux arnaques les plus courantes en 2026.</p></div>
+    </div>
+    <ul class="steps">
+      <li class="step critical">
+        <input type="checkbox" class="chk" data-essential id="e8"><label class="box" for="e8"><svg class="ic"><use href="#i-check"/></svg></label>
+        <div class="body">
+          <h3 class="step-title">Ne jamais coller une commande dans le « Terminal » <span class="crit-flag"><svg class="ic"><use href="#i-alert"/></svg> À retenir absolument</span></h3>
+          <p class="why"><b>Pourquoi ?</b> C'est <em>l'arnaque n°1 sur Mac aujourd'hui</em>. Une page, une vidéo ou un faux « correctif » vous demande d'ouvrir l'app Terminal et d'y coller du texte : en quelques secondes, un voleur de mots de passe s'installe. <b>Si un site vous demande ça → fermez-le.</b></p>
+        </div>
+      </li>
+      <li class="step">
+        <input type="checkbox" class="chk" data-essential id="e9"><label class="box" for="e9"><svg class="ic"><use href="#i-check"/></svg></label>
+        <div class="body">
+          <h3 class="step-title">Installer ses applis depuis l'App Store ou le site officiel</h3>
+          <p class="why"><b>Pourquoi ?</b> La plupart des virus Mac arrivent déguisés en logiciels populaires, via des pubs ou des résultats de recherche piégés.</p>
+          <p class="tip"><svg class="ic"><use href="#i-bulb"/></svg> Dans le doute, tapez vous-même l'adresse officielle du logiciel plutôt que de cliquer sur une pub.</p>
+        </div>
+      </li>
+      <li class="step">
+        <input type="checkbox" class="chk" data-essential id="e10"><label class="box" for="e10"><svg class="ic"><use href="#i-check"/></svg></label>
+        <div class="body">
+          <h3 class="step-title">Garder les protections d'origine activées</h3>
+          <p class="why"><b>Pourquoi ?</b> Votre Mac bloque déjà tout seul les applications non fiables. Les désactiver « pour que ça marche » ouvre grand la porte aux logiciels malveillants.</p>
+        </div>
+      </li>
+      <li class="step">
+        <input type="checkbox" class="chk" data-essential id="e11"><label class="box" for="e11"><svg class="ic"><use href="#i-check"/></svg></label>
+        <div class="body">
+          <h3 class="step-title">Activer les mises à jour automatiques</h3>
+          <p class="where"><svg class="ic"><use href="#i-pin"/></svg><span>Réglages Système › Général › Mise à jour de logiciels › Mises à jour automatiques (tout activer)</span></p>
+          <p class="why"><b>Pourquoi ?</b> Les mises à jour réparent les failles que les pirates exploitent. C'est l'une des protections les plus efficaces, et elle se fait toute seule.</p>
+        </div>
+      </li>
+      <li class="step">
+        <input type="checkbox" class="chk" data-essential id="e12"><label class="box" for="e12"><svg class="ic"><use href="#i-check"/></svg></label>
+        <div class="body">
+          <h3 class="step-title">Activer le pare-feu</h3>
+          <p class="where"><svg class="ic"><use href="#i-pin"/></svg><span>Réglages Système › Réseau › Pare-feu › Activer (puis Options › Mode furtif)</span></p>
+          <p class="why"><b>Pourquoi ?</b> Il bloque les tentatives de connexion non désirées venant de l'extérieur — utile surtout sur les Wi-Fi publics (café, hôtel, aéroport).</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ============ E ============ -->
+  <section class="sec">
+    <div class="sec-head">
+      <div class="sec-ic"><svg class="ic"><use href="#i-buoy"/></svg></div>
+      <div><h2>5 · Le filet de sécurité</h2><p>En cas de perte, de vol ou de panne, ne rien perdre.</p></div>
+    </div>
+    <ul class="steps">
+      <li class="step">
+        <input type="checkbox" class="chk" data-essential id="e13"><label class="box" for="e13"><svg class="ic"><use href="#i-check"/></svg></label>
+        <div class="body">
+          <h3 class="step-title">Activer « Localiser mon Mac »</h3>
+          <p class="where"><svg class="ic"><use href="#i-pin"/></svg><span>Réglages Système › [votre nom] › Localiser › Localiser mon Mac</span></p>
+          <p class="why"><b>Pourquoi ?</b> Permet de retrouver, verrouiller ou effacer votre Mac à distance s'il est perdu ou volé — et le rend inutilisable pour un voleur (il ne pourra ni le réinitialiser ni le revendre).</p>
+        </div>
+      </li>
+      <li class="step">
+        <input type="checkbox" class="chk" data-essential id="e14"><label class="box" for="e14"><svg class="ic"><use href="#i-check"/></svg></label>
+        <div class="body">
+          <h3 class="step-title">Mettre en place une sauvegarde chiffrée (Time Machine)</h3>
+          <p class="where"><svg class="ic"><use href="#i-pin"/></svg><span>branchez un disque externe › Réglages Système › Time Machine › Ajouter un disque › cochez « Chiffrer la sauvegarde »</span></p>
+          <p class="why"><b>Pourquoi ?</b> Si votre Mac casse, est volé ou pris en otage par un rançongiciel, vous récupérez tout. Le chiffrement protège aussi la sauvegarde elle-même.</p>
+          <p class="tip"><svg class="ic"><use href="#i-bulb"/></svg> Règle simple « 3-2-1 » : 2 copies sur 2 supports différents, dont une rangée ailleurs (chez un proche, par ex.).</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ============ Optionnel ============ -->
+  <section class="sec optional">
+    <div class="sec-head">
+      <div class="sec-ic"><svg class="ic"><use href="#i-key"/></svg></div>
+      <div><h2>Pour aller plus loin <span style="font-weight:500;color:var(--muted);font-size:15px">(optionnel · toujours gratuit)</span></h2><p>Pour ceux qui veulent renforcer encore, sans rien payer.</p></div>
+    </div>
+    <ul class="steps">
+      <li class="step">
+        <input type="checkbox" class="chk" id="o1"><label class="box" for="o1"><svg class="ic"><use href="#i-check"/></svg></label>
+        <div class="body">
+          <h3 class="step-title">Adopter les « clés d'accès » (passkeys) <span class="tag">Recommandé</span></h3>
+          <p class="why"><b>Pourquoi ?</b> Elles remplacent le mot de passe par votre empreinte ou votre visage. Rien à retenir, et c'est quasi impossible à hameçonner.</p>
+          <p class="tip"><svg class="ic"><use href="#i-bulb"/></svg> Acceptez « Créer une clé d'accès » quand un site vous le propose.</p>
+        </div>
+      </li>
+      <li class="step">
+        <input type="checkbox" class="chk" id="o2"><label class="box" for="o2"><svg class="ic"><use href="#i-check"/></svg></label>
+        <div class="body">
+          <h3 class="step-title">Activer la « Protection avancée des données » iCloud</h3>
+          <p class="where"><svg class="ic"><use href="#i-pin"/></svg><span>Réglages Système › [votre nom] › iCloud › Protection avancée des données</span></p>
+          <p class="why"><b>Pourquoi ?</b> Chiffre de bout en bout presque tout votre iCloud : vous seul y avez accès.</p>
+          <p class="tip"><svg class="ic"><use href="#i-bulb"/></svg> Gardez bien votre méthode de récupération : avec cette option, même Apple ne peut plus récupérer vos données à votre place.</p>
+        </div>
+      </li>
+      <li class="step">
+        <input type="checkbox" class="chk" id="o3"><label class="box" for="o3"><svg class="ic"><use href="#i-check"/></svg></label>
+        <div class="body">
+          <h3 class="step-title">Utiliser un compte sans droits « administrateur » au quotidien</h3>
+          <p class="why"><b>Pourquoi ?</b> Si un logiciel malveillant s'exécute, il a beaucoup moins de pouvoir. On garde un compte administrateur « de secours », et on passe son compte de tous les jours en « standard ».</p>
+          <p class="tip"><svg class="ic"><use href="#i-bulb"/></svg> Un peu plus technique — à faire si vous êtes à l'aise.</p>
+        </div>
+      </li>
+      <li class="step">
+        <input type="checkbox" class="chk" id="o4"><label class="box" for="o4"><svg class="ic"><use href="#i-check"/></svg></label>
+        <div class="body">
+          <h3 class="step-title">Filtrer les sites dangereux avec un DNS sécurisé (Quad9)</h3>
+          <p class="why"><b>Pourquoi ?</b> Ce service gratuit bloque automatiquement de nombreux sites malveillants avant même qu'ils ne s'ouvrent.</p>
+          <p class="tip"><svg class="ic"><use href="#i-bulb"/></svg> L'installation se fait via un petit « profil » à télécharger sur le site officiel de Quad9.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ============ Réflexes ============ -->
+  <section class="reflex">
+    <h2>Les 5 réflexes à garder</h2>
+    <p>La meilleure sécurité, c'est surtout une habitude. Gardez ces cinq gestes en tête.</p>
+    <ol>
+      <li>Je verrouille mon écran quand je m'éloigne.</li>
+      <li>Je fais les mises à jour sans tarder.</li>
+      <li>Je télécharge uniquement depuis des sources officielles.</li>
+      <li>Je ne colle jamais de commande dans le Terminal sur demande d'un site.</li>
+      <li>Un mot de passe différent par site (via l'app « Mots de passe »).</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <p><strong>Sécuriser son MacBook</strong> — guide de démarrage grand public.</p>
+  <p class="src">Synthèse réalisée à partir d'une recherche multi-sources (Apple Platform Security, NIST, CIS Benchmarks, Microsoft &amp; Sophos Threat Intelligence, Objective-See…), à jour de juin 2026. Réglages d'origine de macOS, 100 % gratuits. Les intitulés de menus peuvent varier légèrement selon la version de macOS — utilisez la barre de recherche en haut des Réglages Système.</p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var STORE = "guide_securite_macbook_v1";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".chk"));
+  var essential = boxes.filter(function(b){ return b.hasAttribute("data-essential"); });
+  var pbar = document.getElementById("pbar");
+  var pdone = document.getElementById("pdone");
+  var ptot = document.getElementById("ptot");
+  var celebrate = document.getElementById("celebrate");
+
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(STORE)) || {}; } catch(e){ state = {}; }
+
+  function persist(){ try { localStorage.setItem(STORE, JSON.stringify(state)); } catch(e){} }
+
+  function paint(box){
+    var step = box.closest(".step");
+    if (step) step.classList.toggle("done", box.checked);
+  }
+
+  function update(){
+    var done = essential.filter(function(b){ return b.checked; }).length;
+    var total = essential.length;
+    pdone.textContent = done;
+    ptot.textContent = total;
+    pbar.style.width = (total ? Math.round(done/total*100) : 0) + "%";
+    celebrate.classList.toggle("show", total > 0 && done === total);
+  }
+
+  // état initial
+  boxes.forEach(function(b){
+    if (state[b.id]) b.checked = true;
+    paint(b);
+    b.addEventListener("change", function(){
+      state[b.id] = b.checked;
+      persist();
+      paint(b);
+      update();
+    });
+  });
+  update();
+
+  document.getElementById("btnReset").addEventListener("click", function(){
+    if (!confirm("Décocher toutes les étapes et repartir de zéro ?")) return;
+    state = {};
+    persist();
+    boxes.forEach(function(b){ b.checked = false; paint(b); });
+    update();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  document.getElementById("btnPrint").addEventListener("click", function(){ window.print(); });
+})();
+</script>
+</body>
+</html>

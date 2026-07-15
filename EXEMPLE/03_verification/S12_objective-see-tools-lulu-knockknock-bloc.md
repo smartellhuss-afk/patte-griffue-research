@@ -1,0 +1,52 @@
+# Vérification — S12 : Objective-See Tools (LuLu, KnockKnock, BlockBlock, etc.)
+
+- **Source vérifiée** : S12 — https://objective-see.org/tools.html
+- **Origine** : O5 — Objective-See (Patrick Wardle / Objective-See Foundation). Éditeur/développeur des outils = **source primaire** (page produit officielle). Auteur individuel non nommé sur la page.
+- **Fiabilité héritée** : A
+- **Date de vérification** : 2026-06-19
+- **Méthode** : confrontation au registre commun (`02b_registre.md`, thème **T28**) en comptant les ORIGINES indépendantes, puis recherche de corroboration externe pour chaque affirmation à origine unique.
+
+## Constat structurel préalable (registre T28)
+Dans le corpus, **O5 (Objective-See) est l'UNIQUE origine** décrivant ces outils. Aucune autre des 9 origines (O1–O4, O6–O10) ne décrit le catalogue Objective-See. **Toutes les affirmations S12 sont donc des ORPHELINS de corpus** : 1 seule origine, 0 origine concordante, 0 origine en conflit. Le statut dépend donc **entièrement de la corroboration externe**.
+
+Nuance favorable : il s'agit d'une **source primaire légitime** (l'éditeur décrit ses propres logiciels open-source, donc auditables). La corroboration externe ci-dessous est solide pour toutes les affirmations.
+
+---
+
+## Tableau de vérification
+
+| Affirmation | Statut | Origines concordantes (corpus) | Sources externes | Sources en conflit | Confiance | Commentaire |
+|---|---|---|---|---|---|---|
+| **S12-01** — Tous les outils Objective-See sont gratuits et open-source, code public sur GitHub | Corroboré (externe) | Aucune (O5 seul) | github.com/objective-see (org officielle, dépôts publics, mission « free, open-source security tools ») ; Yahoo Tech ; Homebrew (casks lulu/ransomwhere) | — | Élevée | Confirmé directement sur l'org GitHub. **Nuance importante** : l'org est désormais l'« **Objective-See Foundation** » (non-profit). La page S12 consultée omet ce statut (cf. sa propre note §75) — fait exact mais incomplet, sans impact sur la véracité du « gratuit + open-source ». |
+| **S12-02** — LuLu = pare-feu réseau gratuit/open-source pour Mac, protège les connexions, détecte l'activité malveillante | Corroboré (externe) | Aucune (O5 seul) | github.com/objective-see/LuLu ; Homebrew cask lulu ; Yahoo Tech ; Tech2Geek ; cialu.net | — | Élevée | Très largement corroboré. **Précision externe** : LuLu agit sur les connexions **SORTANTES** (outgoing), sans effet sur les entrantes — détail absent de l'énoncé (qui dit « connexions réseau » au sens large). Cohérent avec le registre (T18 note LuLu = sortant, complémentaire du pare-feu Apple entrant). |
+| **S12-03** — KnockKnock révèle ce qui est installé de façon persistante pour débusquer les malwares | Corroboré (externe) | Aucune (O5 seul) | github.com/objective-see/KnockKnock ; eclecticlight.co ; makeuseof.com | — | Élevée | Corroboré. Externes précisent : scanne launch/login items, kexts, extensions navigateur, spotlight importers + vérif signature + lookup VirusTotal. Lié T26-C (persistance) côté défense. |
+| **S12-04** — BlockBlock = protection continue par surveillance des emplacements de persistance, blocage des composants malveillants | Corroboré (externe) | Aucune (O5 seul) | github.com/objective-see/BlockBlock ; LinkedIn P. Wardle (BlockBlock v2.2) ; makeuseof.com | — | Élevée | Corroboré. Externes : tourne en continu en arrière-plan, alerte heuristique à la détection de persistance suspecte. Léger écart : externes parlent surtout d'**alerte** (l'utilisateur autorise/refuse) plus que de « blocage » automatique — l'énoncé reste fidèle au sens. |
+| **S12-05** — RansomWhere? = protection générique anti-ransomware, surveille le FS pour création de fichiers chiffrés par processus suspects | Corroboré (externe) | Aucune (O5 seul) | github.com/objective-see/RansomWhere ; Homebrew cask ransomwhere ; objective-see blog 0x0F ; MacUpdate | — | Élevée | Citation reprend mot pour mot la description officielle, corroborée par tiers. **Limite documentée** (externe) : détection seulement après début du chiffrement ; peut manquer un chiffrement lent/insuffisant. N'invalide pas l'énoncé (description fonctionnelle correcte). |
+| **S12-06** — OverSight surveille micro et webcam, alerte quand le micro interne est activé | Corroboré (externe) | Aucune (O5 seul) | github.com/objective-see/OverSight (description identique) ; kwm.me ; alternativeto.net ; slideshare | — | Élevée | Citation = description GitHub officielle quasi mot pour mot. Externes ajoutent : alerte aussi quand un processus accède à la webcam, nomme le processus responsable. Lié registre T19 (angle logiciel complémentaire à la coupure matérielle Apple). |
+| **S12-07** — ReiKey scanne/détecte/surveille les « taps » d'événements clavier malveillants (keylogging) | Corroboré (externe) | Aucune (O5 seul) | objective-see.org/products/reikey ; MacUpdate ; descriptions tierces | — | Élevée | Corroboré. **Précision externe** : ReiKey détecte spécifiquement les « event taps » **CoreGraphics** (technique la plus courante des keyloggers macOS), mais pas toutes les techniques de capture de frappe. L'énoncé reste exact pour le mécanisme principal. |
+| **S12-08** — DoNotDisturb détecte/alerte des attaques d'accès physique « evil maid » | Corroboré (externe) | Aucune (O5 seul) | github.com/objective-see/DoNotDisturb ; SecurityWeek ; BleepingComputer ; digitasecurity.com user guide | — | Probable | Corroboré quant au but (détection evil maid). **Nuance importante** : le mécanisme réel surveille les **événements « lid open »** (ouverture du capot) comme précurseur ; les sources externes soulignent explicitement qu'il **ne détecte PAS toutes** les attaques evil maid. L'énoncé est légèrement plus large que la réalité, et la citation (« Detects and alerts you of such attacks ») est tronquée/générique. Description fonctionnelle correcte mais à nuancer. |
+| **S12-09** — TaskExplorer = exploration visuelle de tous les processus, avec signatures, bibliothèques, fichiers, activité réseau | Corroboré (externe) | Aucune (O5 seul) | github.com/objective-see/TaskExplorer (description identique) ; objective-see.org/products/taskexplorer | — | Élevée | Citation = nom/description GitHub officielle. Externes confirment : statut de signature, dylibs chargées, fichiers ouverts, connexions réseau, intégration VirusTotal. |
+| **S12-10** — Netiquette = moniteur réseau pour explorer tous les sockets et connexions (UI ou ligne de commande) | Corroboré (externe) | Aucune (O5 seul) | objective-see.org/products (Netiquette) ; makeuseof.com ; ashishb/osx-and-ios-security-awesome | — | Élevée | Corroboré quasi mot pour mot, y compris la double interface (UI interactive + ligne de commande). |
+| **S12-11** — KextViewr affiche toutes les extensions noyau (kexts) chargées + statut de signature | Corroboré (externe) | Aucune (O5 seul) | objective-see.org/products/kextviewr ; makeuseof.com | — | Élevée | Corroboré. Externes ajoutent : chemin des fichiers + hash croisé avec VirusTotal. Lié registre T36 (kexts). |
+| **S12-12** — DHS (Dylib Hijack Scanner) scanne les apps vulnérables au dylib hijacking ou déjà détournées | Corroboré (externe) | Aucune (O5 seul) | objective-see.org/products/dhs (description identique) ; makeuseof.com | — | Élevée | Citation = description officielle mot pour mot, corroborée par tiers. |
+| **S12-13** — What's Your Sign ajoute une option au menu contextuel Finder pour afficher les infos de signature de code | Corroboré (externe) | Aucune (O5 seul) | objective-see.org (WhatsYourSign) ; makeuseof.com ; descriptions tierces | — | Élevée | Corroboré. Externes précisent : ajout d'un item « ^-click » (Ctrl-clic) au menu Finder pour afficher la signature de n'importe quel fichier. |
+
+---
+
+## Synthèse de la fiabilité globale de la source (après recoupement)
+
+**Fiabilité confirmée : A (élevée).** La fiabilité héritée A est pleinement justifiée après recoupement.
+
+1. **Source primaire légitime.** S12 est la page produit officielle de l'éditeur décrivant ses propres outils open-source. Pour ce type de fait (« que fait l'outil X »), l'éditeur est l'autorité de référence, et le code étant public sur GitHub, les descriptions sont **auditables et vérifiables**.
+
+2. **Corroboration externe systématique et solide.** Les 13 affirmations sont **toutes corroborées par au moins une source externe indépendante** (GitHub officiel comme miroir + tiers : MakeUseOf, SecurityWeek, BleepingComputer, eclecticlight.co, Homebrew, Yahoo Tech, etc.). **Aucune contradiction** détectée. Plusieurs citations sont reprises mot pour mot des descriptions GitHub officielles, ce qui élimine tout risque de déformation. → **0 orphelin réel, 0 contredit, 0 imprécis.**
+
+3. **Statut consolidé : 12 « Corroboré (externe) » en confiance Élevée + 1 (S12-08) en confiance Probable.** Aucune affirmation ne reste sans appui. Bien que toutes soient « orphelines de corpus » (O5 unique), l'externe les rachète intégralement.
+
+4. **Deux nuances à retenir (sans remise en cause de la véracité) :**
+   - **S12-01** : la page S12 omet que l'org est désormais une **fondation non-profit (Objective-See Foundation)** — sa propre note méthodologique (§75) le signalait déjà. Information incomplète, pas erronée.
+   - **S12-08 (DoNotDisturb)** : l'énoncé « détecte les attaques evil maid » est **plus large que le mécanisme réel** (surveillance des événements d'ouverture du capot ; ne couvre pas toutes les attaques). Citation tronquée. À reformuler avec précaution si réutilisé.
+
+5. **Biais à garder en tête (déjà noté dans S12).** Page d'auto-promotion : les descriptions sont fonctionnelles et exactes, mais **n'évaluent pas l'efficacité réelle** des outils. Pour juger de leur performance/limites, s'appuyer sur des tiers (les externes consultés documentent justement les limites de RansomWhere?, ReiKey, DoNotDisturb). Plusieurs outils sont par ailleurs **anciens/peu maintenus** (ReiKey, KextViewr, DHS, TaskExplorer datent largement, certains pré-Apple silicon) — à vérifier avant recommandation opérationnelle, mais cela ne concerne pas la véracité des descriptions.
+
+**Conclusion :** source primaire fiable, descriptions exactes et entièrement corroborées en externe. Aucun fait douteux, aucune contradiction. Réserve mineure de formulation sur S12-08 (mécanisme réel plus étroit) et complément factuel sur S12-01 (statut de fondation). Le caractère auto-promotionnel impose de séparer la description fonctionnelle (fiable) de l'évaluation d'efficacité (à confier à des tiers).

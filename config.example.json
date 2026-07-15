@@ -1,0 +1,30 @@
+{
+  "_README": [
+    "Configuration externe d'un run (GABARIT). Copie ce fichier en 'config.json' puis édite-le :",
+    "un sous-agent lit config.json au démarrage (le script n'a pas d'accès disque direct).",
+    "Précédence des paramètres : args > config.json > bloc CONFIG du 03_workflow.js > profil.",
+    "SÉCURITÉ : laisse approved=false pour un premier passage en review-plan ; le fan-out",
+    "(la dépense de budget) ne partira qu'après avoir remis approved=true et relancé.",
+    "Les sorties atterrissent dans <baseDir>/Recherches/<slug>_<date>/. Champs _README et _exemples ignorés."
+  ],
+
+  "question": "Par quels moyens sécuriser un MacBook ? Quelles sont les bonnes pratiques et réglages recommandés en 2026 pour protéger la machine et les données ?",
+  "sujet": "Sécuriser un MacBook — bonnes pratiques 2026",
+  "slug": "macbook-securite-2026",
+  "date": "2026-06-19",
+  "baseDir": ".",
+
+  "profil": "standard",
+  "interaction": "review-plan",
+  "approved": false,
+
+  "_exemples": {
+    "profil": "smoke (test 3 facettes) | standard (défaut 5/4/20) | deep (6/5/28)",
+    "interaction": "auto (enchaîne tout) | review-plan (s'arrête sur le contrat)",
+    "approved": "false = sûr ; passe à true pour franchir la porte de confirmation",
+    "slug": "3-6 mots, minuscules, tirets, sans accents — sert au nom du dossier de run",
+    "date": "AAAA-MM-JJ OBLIGATOIRE (Date.now() indisponible dans un workflow)",
+    "baseDir": ". = dossier courant , ou un chemin absolu vers ton dossier de travail",
+    "override_possible": "tu peux forcer facettesMax / urlParFacette / capDur ici (l'emporte sur le profil)"
+  }
+}

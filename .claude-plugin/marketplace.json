@@ -1,0 +1,27 @@
+{
+  "name": "white-cat",
+  "description": "Outils IA open-source de White Cat.",
+  "owner": {
+    "name": "White Cat Stratégie"
+  },
+  "plugins": [
+    {
+      "name": "patte-griffue-research",
+      "description": "Recherche web fiable, sourcée et vérifiée, orchestrée par des sous-agents. Fournit le skill « patte-griffue ».",
+      "version": "0.1.0",
+      "author": {
+        "name": "White Cat Stratégie"
+      },
+      "category": "research",
+      "tags": [
+        "ai-agents",
+        "multi-agent",
+        "research",
+        "fact-checking",
+        "claude"
+      ],
+      "source": "./",
+      "homepage": "https://whitecatstrategie.fr"
+    }
+  ]
+}

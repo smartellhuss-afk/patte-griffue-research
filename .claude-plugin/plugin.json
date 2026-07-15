@@ -1,0 +1,24 @@
+{
+  "name": "patte-griffue-research",
+  "description": "La Patte Griffue — recherche web fiable, sourcée et vérifiée, orchestrée par des sous-agents (découverte → extraction → vérification), avec citations, recoupement par origines indépendantes et tableau de bord.",
+  "version": "0.1.0",
+  "author": {
+    "name": "White Cat Stratégie"
+  },
+  "homepage": "https://whitecatstrategie.fr",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/smartellhuss-afk/patte-griffue-research.git"
+  },
+  "license": "MIT",
+  "keywords": [
+    "ai-agents",
+    "multi-agent",
+    "llm",
+    "research",
+    "fact-checking",
+    "claude",
+    "orchestration",
+    "prompt-engineering"
+  ]
+}

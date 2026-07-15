@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" role="img" aria-labelledby="tt ds">
+  <title id="tt">Tableau de bord d'un run de La Patte Griffue</title>
+  <desc id="ds">Run réel « Sécuriser un MacBook », profil standard : 20 sources sur 20 exploitées, 20 origines indépendantes, 5 facettes couvertes. 336 affirmations classées : 141 confirmé, 155 corroboré, 35 orphelin, 5 contredit. Taux d'orphelins 10 pour cent. Relance ciblée effectuée.</desc>
+  <rect x="8" y="8" width="744" height="424" rx="16" fill="#0C0C0C" stroke="#262626" stroke-width="1"/>
+  <g fill="#F4F4F4">
+    <g transform="translate(30,24) scale(0.85)">
+      <ellipse cx="8" cy="15" rx="4.2" ry="5.6"/>
+      <ellipse cx="18" cy="9" rx="4.4" ry="6"/>
+      <ellipse cx="29" cy="9" rx="4.4" ry="6"/>
+      <ellipse cx="39" cy="15" rx="4.2" ry="5.6"/>
+      <ellipse cx="23.5" cy="28" rx="12" ry="9.5"/>
+    </g>
+  </g>
+  <g font-family="'Segoe UI',Helvetica,Arial,sans-serif">
+    <text x="82" y="48" fill="#F4F4F4" font-size="20" font-weight="500">La Patte Griffue</text>
+    <rect x="552" y="31" width="176" height="25" rx="12.5" fill="#171717" stroke="#2A2A2A"/>
+    <text x="640" y="47.5" fill="#9A9A9A" font-size="12" text-anchor="middle">run réel · profil standard</text>
+
+    <text x="32" y="94" fill="#8C8C8C" font-size="13">Tableau de bord du run</text>
+    <text x="32" y="120" fill="#F4F4F4" font-size="20" font-weight="500">« Sécuriser un MacBook »</text>
+
+    <rect x="32" y="144" width="221" height="84" rx="10" fill="#161616"/>
+    <rect x="269" y="144" width="221" height="84" rx="10" fill="#161616"/>
+    <rect x="506" y="144" width="222" height="84" rx="10" fill="#161616"/>
+    <text x="48" y="174" fill="#8C8C8C" font-size="12">Sources exploitées</text>
+    <text x="48" y="210" fill="#F4F4F4" font-size="26" font-weight="500">20 / 20</text>
+    <text x="285" y="174" fill="#8C8C8C" font-size="12">Origines indépendantes</text>
+    <text x="285" y="210" fill="#F4F4F4" font-size="26" font-weight="500">20</text>
+    <text x="522" y="174" fill="#8C8C8C" font-size="12">Facettes couvertes</text>
+    <text x="522" y="210" fill="#F4F4F4" font-size="26" font-weight="500">5 · toutes</text>
+
+    <text x="32" y="258" fill="#8C8C8C" font-size="13">336 affirmations classées   ·   taux d'orphelins 10 %</text>
+
+    <rect x="32" y="272" width="290" height="16" rx="3" fill="#22B24C"/>
+    <rect x="324" y="272" width="318" height="16" rx="3" fill="#3E8FE8"/>
+    <rect x="644" y="272" width="72" height="16" rx="3" fill="#EFA92F"/>
+    <rect x="718" y="272" width="10" height="16" rx="3" fill="#E85555"/>
+
+    <rect x="32" y="306" width="11" height="11" rx="2" fill="#22B24C"/>
+    <text x="50" y="315" fill="#C4C4C4" font-size="13">Confirmé · 141</text>
+    <rect x="196" y="306" width="11" height="11" rx="2" fill="#3E8FE8"/>
+    <text x="214" y="315" fill="#C4C4C4" font-size="13">Corroboré · 155</text>
+    <rect x="372" y="306" width="11" height="11" rx="2" fill="#EFA92F"/>
+    <text x="390" y="315" fill="#C4C4C4" font-size="13">Orphelin · 35</text>
+    <rect x="520" y="306" width="11" height="11" rx="2" fill="#E85555"/>
+    <text x="538" y="315" fill="#C4C4C4" font-size="13">Contredit · 5</text>
+
+    <line x1="32" y1="352" x2="728" y2="352" stroke="#242424" stroke-width="1"/>
+    <text x="32" y="380" fill="#8C8C8C" font-size="13">Relance ciblée : oui</text>
+    <text x="728" y="380" fill="#6E6E6E" font-size="12" text-anchor="end">White Cat · licence MIT</text>
+  </g>
+</svg>

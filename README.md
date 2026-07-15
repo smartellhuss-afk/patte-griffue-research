@@ -150,9 +150,9 @@ Formalisation : Claude.
 
 ## Remerciements
 
-Un merci tout particulier à **Guillaume L.** (**Guig2**) — son aide a été **déterminante** pour hisser cette méthode à un niveau professionnel. 🙏
+Un merci tout particulier à **Guillaume L.** (alias **Guig2**) — son aide a été **déterminante** pour hisser cette méthode à un niveau professionnel. 🙏
 
-Merci aussi à **Renaud Dekode** (youtubeur tech & IA), dont le travail a nourri ma réflexion, et au projet **[Arbor](https://github.com/RUC-NLPIR/Arbor)** dont plusieurs idées ont inspiré cette méthode.
+Merci aussi à **Renaud Dekode** (youtubeur tech & IA), dont le travail d'information m'a fait découvrir le projet **[Arbor](https://github.com/RUC-NLPIR/Arbor)**.
 
 ## Licence
 
